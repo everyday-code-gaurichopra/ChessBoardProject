@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chessboard Project</title>
+  <style>
+    body {
+      font-family: monospace;
+      font-size: 20px;
+      white-space: pre;
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  // User Story 1: Function to print data
+  function print(data) {
+    const label = document.createElement('label');
+    label.textContent = data;
+    document.body.appendChild(label);
+  }
+
+  // User Story 2: Function to add new line
+  function newLine() {
+    const br = document.createElement('br');
+    document.body.appendChild(br);
+  }
+
+  // User Story 3: Declare board size
+  const board_size = 8;
+
+  // User Story 4: Generate chessboard
+  for (let row = 0; row < board_size; row++) {
+    for (let col = 0; col < board_size; col++) {
+      if ((row + col) % 2 === 0) {
+        print(" * ");
+      } else {
+        print(" # ");
+      }
+    }
+    newLine();
+  }
+
+  // Add final label
+  newLine();
+  print("Chess Board ( 8 x 8 )");
+</script>
+
+</body>
+</html>
